@@ -46,3 +46,23 @@ app.get('/api/books/:id', (req, res) => {
 app.listen(port, () => {
   console.log(`Server listening on http://localhost:${port}`);
 });
+
+// 郵便番号APIを呼び出すエンドポイント(後でつかう)
+// app.get('/api/zipcode/:zipcode', async (req, res) => {
+//   const zipcode = req.params.zipcode;
+  
+//   try {
+//     // 郵便番号検索APIを呼び出し
+//     const response = await fetch(`https://zipcloud.ibsnet.co.jp/api/search?zipcode=${zipcode}`);
+    
+//     if (!response.ok) {
+//       return res.status(response.status).json({ error: 'API request failed' });
+//     }
+    
+//     const data = await response.json();
+//     res.json(data);
+//   } catch (error) {
+//     console.error('Error calling zipcode API:', error);
+//     res.status(500).json({ error: 'Internal server error' });
+//   }
+// });
