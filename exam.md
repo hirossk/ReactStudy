@@ -401,23 +401,24 @@ export default App;
 
 ```javascript
 import { useNavigate } from "react-router-dom";
-import { useTransition } from "react";
+import { useState } from "react";
 
 function Login() {
   const navigate = useNavigate();
-  const [isPending, startTransition] = useTransition();
+  const [isPending, setIsPending] = useState(false);
 
   const handleHome = () => {
-    // ページ遷移を「低優先度タスク」として扱う
-    startTransition(() => {
-      navigate("/");
-    });
+    navigate("/");
   };
 
   const handleProfile = () => {
-    startTransition(() => {
+    setIsPending(true);  // 読み込み開始
+    
+    // 1秒後に画面遷移
+    setTimeout(() => {
       navigate("/profile");
-    });
+      setIsPending(false);  // 読み込み終了
+    }, 1000);
   };
 
   return (
