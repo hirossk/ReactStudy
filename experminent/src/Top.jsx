@@ -7,7 +7,7 @@ export const Top = () => {
 
     // ログイン画面に遷移する関数
     const handleForm = () => {
-        navigate('/Login'); // '/Login'パスに遷移
+        navigate('/Login'); // '/'パスに遷移
     };
 
     // 表示画面（プロフィール画面）に遷移する関数
