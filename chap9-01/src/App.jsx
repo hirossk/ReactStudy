@@ -1,34 +1,35 @@
 import { useState } from "react";
-import axios from "axios";
 
 export const App = () => {
   const [userList, setUserList] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
   // カスタムフックの使用
-  const onClickFetchUser = () => {
+  const onClickFetchUser = async () => {
     // ボタン押下時にローディングフラグon、エラーフラグoff
     setIsLoading(true);
     setIsError(false);
 
-    // APIの実行
-    axios
-      .get("http://localhost:3333/users")
-      .then((result) => {
-        // 苗字と名前を結合するように変換
-        const users = result.data.map((user) => ({
-          id: user.id,
-          name: `${user.lastname} ${user.firstname}`,
-          age: user.age,
-        }));
-        // ユーザー一覧Stateを更新
-        setUserList(users);
-      })
+    try {
+      // APIの実行
+      const response = await fetch("http://localhost:3333/users");
+      const result = await response.json();
+      console.log(result);
+      // 苗字と名前を結合するように変換
+      const users = result.map((user) => ({
+        id: user.id,
+        name: `${user.lastname} ${user.firstname}`,
+        age: user.age,
+      }));
+      // ユーザー一覧Stateを更新
+      setUserList(users);
+    } catch {
       // エラーの場合はエラーフラグをon
-      .catch(() => setIsError(true))
+      setIsError(true);
+    } finally {
       // 処理完了後はローディングフラグをoff
-      .finally(() => setIsLoading(false));
-      console.log("loading");
+      setIsLoading(false);
+    }
   };
 
   return (

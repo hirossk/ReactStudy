@@ -1,5 +1,4 @@
 import { useState } from "react";
-import axios from "axios";
 
 // ユーザー一覧を取得するカスタムフック
 export const useFetchUsers = () => {
@@ -14,11 +13,11 @@ export const useFetchUsers = () => {
     setIsError(false);
 
     // APIの実行
-    axios
-      .get("http://localhost:3333/users")
+    fetch("http://localhost:3333/users")
+      .then((response) => response.json())
       .then((result) => {
         // 苗字と名前を結合するように変換
-        const users = result.data.map((user) => ({
+        const users = result.map((user) => ({
           id: user.id,
           name: `${user.lastname} ${user.firstname}`,
           age: user.age,
